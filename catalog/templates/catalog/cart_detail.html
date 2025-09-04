@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ваша корзина</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f2f5;
+      padding: 30px;
+      color: #333;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .cart-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      flex-direction: row;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .cart-item img {
+      width: 160px;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .item-info {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-grow: 1;
+    }
+
+    .item-info p {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .item-info .price {
+      font-weight: bold;
+      font-size: 18px;
+      color: #111;
+    }
+
+    .total-price {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .order-button {
+      margin-top: 20px;
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .order-button:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cart-item img {
+        width: 100%;
+        height: auto;
+      }
+
+      .item-info {
+        padding: 10px 15px;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🛒 Ваша корзина</h1>
+
+<div class="cart-container">
+  <div class="cart-item">
+    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+    <div class="item-info">
+      <p>4 x мебель – <span class="price">14 500.00 сом</span></p>
+      <p>Итого: <span class="price">58 000.00 сом</span></p>
+    </div>
+  </div>
+
+  <div class="cart-item">
+    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+    <div class="item-info">
+      <p>6 x мебель – <span class="price">18 500.00 сом</span></p>
+      <p>Итого: <span class="price">111 000.00 сом</span></p>
+    </div>
+  </div>
+
+  <div class="cart-item">
+    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+    <div class="item-info">
+      <p>1 x мебель – <span class="price">15 000.00 сом</span></p>
+      <p>Итого: <span class="price">15 000.00 сом</span></p>
+    </div>
+  </div>
+</div>
+
+<p class="total-price">Общая сумма: 184 000.00 сом</p>
+
+<a href="#" class="order-button">Оформить заказ</a>
+
+</body>
+</html>

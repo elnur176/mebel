@@ -1,0 +1,7 @@
+<h1>Заказ №{{ order.id }}</h1>
+<p>Дата заказа: {{ order.ordered_at }}</p>
+<ul>
+  {% for item in order.order_items.all %}
+    <li>{{ item.quantity }} x {{ item.furniture.name }}</li>
+  {% endfor %}
+</ul>
